@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibadan December Getaway (Dec 21 – Dec 26)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F2ECE1',
+            terracotta: '#C05621',
+            forest: {
+              800: '#1C3F32',
+              900: '#132E24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide horizontal scrollbar on filter pills while preserving smooth scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth subtle fade animation for tab switches */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-stone-900 min-h-screen flex flex-col">
+
+  <!-- Toast Notification (Replaces alert() safely) -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-forest-900 text-amber-50 px-4 py-2.5 rounded-full shadow-xl border border-emerald-700/60 flex items-center gap-2 text-sm font-medium whitespace-nowrap">
+      <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- HERO HEADER & TRIP SNAPSHOT -->
+  <header class="bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-950 text-amber-50 pt-7 pb-8 px-4 sm:px-6 shadow-md relative overflow-hidden">
+    <!-- Decorative subtle warm radial glow -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <!-- Top Eyebrow & Live Countdown Pill -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-xs font-semibold tracking-wide uppercase">
+          <span>🚄</span> Lagos → Ibadan Couple’s Escape
+        </span>
+
+        <div id="countdown-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-100 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="countdown-text">Loading countdown...</span>
+        </div>
+      </div>
+
+      <!-- Main Title & WhatsApp Share Button -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+            Ibadan December Getaway
+          </h1>
+          <p class="mt-1.5 text-emerald-100/90 text-sm sm:text-base font-medium flex flex-wrap items-center gap-2">
+            <span>Mon, Dec 21 – Sat, Dec 26</span>
+            <span class="text-amber-400">•</span>
+            <span>5 Nights in Ibadan</span>
+            <span class="text-amber-400">•</span>
+            <span>Slow Living & Good Food</span>
+          </p>
+        </div>
+
+        <button id="share-whatsapp-btn" type="button"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-forest-900 font-bold text-sm shadow-lg shadow-black/20 transition-all cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy for WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Trip Snapshot Grid (Zero prices/budgets anywhere) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+        <!-- Card 1: Our Base -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+            <span>🏡</span> Our Base
+          </div>
+          <p class="font-semibold text-white text-sm">Houseproud Serviced Apartments</p>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">
+            Felele Raab, Ibadan — private self-catering apartment with a full kitchen to cook together & chill on our own schedule.
+          </p>
+        </div>
+
+        <!-- Card 2: Check-in / Check-out -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+            <span>🗓️</span> Check-In & Check-Out
+          </div>
+          <p class="font-semibold text-white text-sm">Mon, Dec 21 → Sat, Dec 26</p>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">
+            <strong>Check-in:</strong> Mon, Dec 21 (arriving ~7:00 PM)<br />
+            <strong>Check-out:</strong> Sat, Dec 26 (12:00 Noon)
+          </p>
+        </div>
+
+        <!-- Card 3: Train Schedule -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+            <span>🚆</span> NRC Train Schedule
+          </div>
+          <p class="font-semibold text-white text-sm">Agege ↔ Omi-Adio Station</p>
+          <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">
+            <strong>Out (Mon):</strong> 4:24 PM Agege → 6:12 PM Omi-Adio<br />
+            <strong>Back (Sat):</strong> ~4:20–4:50 PM → ~6:15–6:45 PM
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION TABS -->
+  <nav class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 py-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto overflow-x-auto no-scrollbar" role="tablist">
+        <button type="button" role="tab" data-tab="itinerary" aria-selected="true"
+                class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-forest-900 text-white shadow-sm">
+          🗓️ Itinerary
+        </button>
+        <button type="button" role="tab" data-tab="packing" aria-selected="false"
+                class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-stone-600 hover:bg-stone-200/70">
+          🎒 Packing Checklist
+        </button>
+        <button type="button" role="tab" data-tab="groceries" aria-selected="false"
+                class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-stone-600 hover:bg-stone-200/70">
+          🛒 Groceries & Local Tips
+        </button>
+      </div>
+
+      <!-- Overall Trip Progress Badge (Desktop) -->
+      <div class="hidden sm:flex items-center gap-2.5 text-xs font-semibold text-stone-600 bg-sand px-3 py-2 rounded-xl border border-stone-200/70">
+        <span>Activities Done:</span>
+        <span id="header-progress-text" class="text-forest-900 font-bold">0 / 15</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 pb-16">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ITINERARY                                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-itinerary" class="tab-panel space-y-6 animate-fade-in">
+      <!-- Overall Progress Bar & Controls -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="font-serif text-lg font-bold text-stone-900">Our 6-Day Adventure Plan</h2>
+            <p class="text-xs text-stone-500">Tap any activity to check it off as we go, or heart your favorite date spots.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="itinerary-progress-label" class="text-xs font-bold text-forest-900 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+              0% Complete
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="itinerary-progress-bar" class="h-full bg-gradient-to-r from-forest-800 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Day Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-filter-bar">
+        <button type="button" data-day="all"
+                class="day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-terracotta text-white shadow-sm">
+          All Days (Dec 21–26)
+        </button>
+        <!-- Day 1-6 filter buttons injected via JS -->
+      </div>
+
+      <!-- Day Cards Container -->
+      <div id="itinerary-days-container" class="space-y-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: PACKING CHECKLIST                                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-packing" class="tab-panel hidden space-y-6 animate-fade-in">
+      <!-- Packing Progress Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="font-serif text-lg font-bold text-stone-900">Couple’s Packing Checklist</h2>
+            <p class="text-xs text-stone-500">Everything we need for the train, boat rides, forest walks, and cozy nights in.</p>
+          </div>
+          <span id="packing-progress-label" class="text-xs font-bold text-terracotta bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+            0 / 0 Packed
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-terracotta to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Add Custom Packing Item Form -->
+        <form id="add-packing-form" class="mt-4 flex flex-col sm:flex-row gap-2">
+          <input id="new-packing-input" type="text" placeholder="Add an item to pack (e.g., sunglasses, card games)..."
+                 class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800" />
+          <select id="new-packing-category"
+                  class="px-3 py-2.5 rounded-xl bg-cream border border-stone-300 text-sm text-stone-700 focus:outline-none focus:ring-2 focus:ring-forest-800/30">
+            <option value="Train & Essentials">Train & Essentials</option>
+            <option value="Outings & Nature">Outings & Nature</option>
+            <option value="Date Night">Date Night</option>
+            <option value="Cozy Apartment Stay">Cozy Apartment Stay</option>
+          </select>
+          <button type="submit"
+                  class="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap">
+            + Add Item
+          </button>
+        </form>
+      </div>
+
+      <!-- Categorized Packing List Container -->
+      <div id="packing-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: GROCERIES & LOCAL TIPS                                         -->
+    <!-- ===================================================================== -->
+    <section id="tab-groceries" class="tab-panel hidden space-y-6 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Day-1 FoodCo / Shoprite Grocery Checklist (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md mb-1">
+                Monday Evening Stop • Ring Road
+              </span>
+              <h2 class="font-serif text-lg font-bold text-stone-900">Day-1 FoodCo / Shoprite Cart</h2>
+              <p class="text-xs text-stone-500 mt-0.5">Quick self-catering list to grab on our way to Houseproud Apartments.</p>
+            </div>
+            <span id="grocery-count-badge" class="text-xs font-bold text-stone-600 bg-sand px-2.5 py-1 rounded-lg border border-stone-200 shrink-0">
+              0 / 0
+            </span>
+          </div>
+
+          <!-- Add Grocery Item Form -->
+          <form id="add-grocery-form" class="flex gap-2">
+            <input id="new-grocery-input" type="text" placeholder="Add grocery item (e.g., plantains, suya spice, juice)..."
+                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800" />
+            <button type="submit"
+                    class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-orange-700 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0">
+              + Add
+            </button>
+          </form>
+
+          <!-- Grocery Items List -->
+          <ul id="grocery-list-container" class="divide-y divide-stone-100">
+            <!-- Rendered dynamically by JS -->
+          </ul>
+        </div>
+
+        <!-- Right Column: Practical Local Ibadan Tips (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="px-1">
+            <h2 class="font-serif text-lg font-bold text-stone-900">Local Insider Tips</h2>
+            <p class="text-xs text-stone-500">Helpful notes for our stops around Ibadan & Iwo.</p>
+          </div>
+
+          <!-- Tip 1: Amala Skye -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🍲</span>
+              <h3 class="font-bold text-sm text-stone-900">Amala Skye (Ose Olorun Canteen)</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Located on Bodija–UI Road beside Polaris Bank (opposite Bodija Market). Open <strong>9:00 AM – 8:00 PM</strong>. Follow the serving counter line, ask for <strong>abula</strong> (gbegiri + ewedu + obe ata), pick tender goat meat (ogunfe) or bokoto from the glass display, and enjoy inside the air-conditioned hall.
+            </p>
+          </div>
+
+          <!-- Tip 2: Eleyele Waterside -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🚣🏾‍♂️</span>
+              <h3 class="font-bold text-sm text-stone-900">Eleyele Waterside Navigation</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Enter <strong>"Royal Entertainment Cruise, Ilaje Waterside, Eleyele"</strong> on maps rather than just "Eleyele Lake" so we arrive directly at the active dock with life jackets, pedal boats, and kayaks.
+            </p>
+          </div>
+
+          <!-- Tip 3: Iwo Visit -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">👵🏾</span>
+              <h3 class="font-bold text-sm text-stone-900">Wednesday Trip to Iwo</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              From Felele Raab, hop onto the Lagos–Ibadan Expressway straight to <strong>Iwo Road Interchange</strong>, then connect via the Lalupon–Iwo highway (~60–75 mins total). Leaving around 8:30–9:00 AM gives us plenty of relaxed hours with our grandparents before heading to Bodija for dinner.
+            </p>
+          </div>
+
+          <!-- Tip 4: Train & Cinema -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🎟️</span>
+              <h3 class="font-bold text-sm text-stone-900">Train & Cinema Reminders</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Arrive at <strong>Agege Station by 3:45 PM</strong> on Monday with valid ID cards for boarding the 4:24 PM train. Book evening seats at <strong>Viva Cinemas (The Palms Mall, Ring Road)</strong> early for <em>The Secret Lives of Baba Segi’s Wives</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-stone-200/80 bg-sand/60 py-5 px-4 text-center text-xs text-stone-500">
+    <p>Ibadan December Getaway • Dec 21 – Dec 26 • Houseproud Serviced Apartments, Felele Raab</p>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Strictly zero prices & zero Christmas mentions)
+    // =========================================================================
+    const ITINERARY_DAYS = [
+      {
+        id: 'day1',
+        shortLabel: 'Day 1 (Mon 21)',
+        dayNumber: 'Day 1',
+        dateTitle: 'Monday, Dec 21',
+        theme: 'Evening Train & Settling In',
+        badge: 'Arrival & Check-in',
+        activities: [
+          {
+            id: 'd1-a1',
+            timeOfDay: 'Late Afternoon',
+            timeBadgeColor: 'bg-amber-100 text-terracotta',
+            title: 'Lagos (Agege) → Ibadan (Omi-Adio) Train',
+            location: 'Babatunde Raji Fashola Station, Agege → Ladoke Akintola Station, Omi-Adio',
+            description: 'Meet at Agege Train Station by 3:45 PM for ID checks and boarding, then catch the 4:24 PM train arriving at Omi-Adio Station, Ibadan at 6:12 PM.'
+          },
+          {
+            id: 'd1-a2',
+            timeOfDay: 'Evening',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Grocery Stop & Apartment Check-In',
+            location: 'FoodCo / Shoprite (The Palms Mall, Ring Road) → Houseproud Apartments',
+            description: 'Swing by FoodCo or Shoprite at The Palms Mall (Ring Road) on our way to grab groceries, breakfast items, snacks, and drinks, then check straight into Houseproud Serviced Apartments (~7:00 PM).'
+          },
+          {
+            id: 'd1-a3',
+            timeOfDay: 'Night',
+            timeBadgeColor: 'bg-stone-800 text-amber-200',
+            title: 'First Dinner Together & Chill Night In',
+            location: 'Houseproud Serviced Apartments, Felele Raab',
+            description: 'Unpack, put on good music, cook an easy first dinner together in our kitchen, and kick off holiday mode.'
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        shortLabel: 'Day 2 (Tue 22)',
+        dayNumber: 'Day 2',
+        dateTitle: 'Tuesday, Dec 22',
+        theme: 'Picnic, Views & Movie Night',
+        badge: 'Explore & Cinema',
+        activities: [
+          {
+            id: 'd2-a1',
+            timeOfDay: 'Morning',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Slow Morning & Homemade Breakfast',
+            location: 'Houseproud Serviced Apartments',
+            description: 'Sleep in with zero alarms and make a relaxed, slow breakfast together at the apartment.'
+          },
+          {
+            id: 'd2-a2',
+            timeOfDay: 'Afternoon',
+            timeBadgeColor: 'bg-amber-100 text-terracotta',
+            title: 'Agodi Gardens Picnic & Bower’s Tower Views',
+            location: 'Agodi Gardens (Parliament Rd) → Bower’s Tower (Oke-Are Hill)',
+            description: 'Head to Agodi Gardens for a shaded lawn picnic and stroll, then take a quick ride up to Bower’s Tower for a 360-degree panoramic view of Ibadan.'
+          },
+          {
+            id: 'd2-a3',
+            timeOfDay: 'Night',
+            timeBadgeColor: 'bg-stone-800 text-amber-200',
+            title: 'Cinema Date: The Secret Lives of Baba Segi’s Wives',
+            location: 'Viva Cinemas • The Palms Shopping Mall, Ring Road',
+            description: 'Evening cinema date at Viva Cinemas to watch The Secret Lives of Baba Segi’s Wives, followed by ice cream or arcade games at the mall.'
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        shortLabel: 'Day 3 (Wed 23)',
+        dayNumber: 'Day 3',
+        dateTitle: 'Wednesday, Dec 23',
+        theme: 'Iwo Visit & Famous Ibadan Amala',
+        badge: 'Family & Food',
+        activities: [
+          {
+            id: 'd3-a1',
+            timeOfDay: 'Morning – Afternoon',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Day Trip to Visit Grandparents in Iwo',
+            location: 'Iwo, Osun State (~1 hour via Iwo Road)',
+            description: 'Take a morning trip out to Iwo (~1 hour away) to spend meaningful quality time with our grandparents.'
+          },
+          {
+            id: 'd3-a2',
+            timeOfDay: 'Late Afternoon / Evening',
+            timeBadgeColor: 'bg-amber-100 text-terracotta',
+            title: 'Authentic Amala Dinner at Amala Skye',
+            location: 'Amala Skye (Ose Olorun Food Canteen), Bodija–UI Road',
+            description: 'On our way back through Bodija, stop at Amala Skye (Ibadan’s most famous amala spot) for steaming hot amala, gbegiri, ewedu, and assorted meats—then head back to relax for the night.'
+          }
+        ]
+      },
+      {
+        id: 'day4',
+        shortLabel: 'Day 4 (Thu 24)',
+        dayNumber: 'Day 4',
+        dateTitle: 'Thursday, Dec 24',
+        theme: 'Waterside Cruise & Romantic Date Night',
+        badge: 'Date Night',
+        activities: [
+          {
+            id: 'd4-a1',
+            timeOfDay: 'Morning – Afternoon',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Eleyele Waterside Boat Ride & Kayaking',
+            location: 'Royal Entertainment Cruise • Ilaje Waterside, Eleyele',
+            description: 'Head to Eleyele Waterside (Royal Entertainment Cruise) for a pedal boat ride, kayaking, and cool lakeside breeze.'
+          },
+          {
+            id: 'd4-a2',
+            timeOfDay: 'Night',
+            timeBadgeColor: 'bg-stone-800 text-amber-200',
+            title: 'Romantic Thursday Date Night Out',
+            location: 'Latitude Café & Lounge (Samonda) or Lime Rooftop / Mauve 21',
+            description: 'Get dressed up for mocktails, great music, and dinner out at Latitude Café & Lounge (Ventura Mall) or The Lime Rooftop / Mauve 21 Lounge (Ring Road/Oluyole).'
+          }
+        ]
+      },
+      {
+        id: 'day5',
+        shortLabel: 'Day 5 (Fri 25)',
+        dayNumber: 'Day 5',
+        dateTitle: 'Friday, Dec 25',
+        theme: 'Friday Slow Living & Nature Walk',
+        badge: 'Jumu’ah & Nature',
+        activities: [
+          {
+            id: 'd5-a1',
+            timeOfDay: 'Morning – Midday',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Special Friday Brunch & Jumu’ah Prayer',
+            location: 'Houseproud Serviced Apartments & Nearby Mosque',
+            description: 'Zero rush—cook a special Friday brunch together at home and take time for Jumu’ah prayer.'
+          },
+          {
+            id: 'd5-a2',
+            timeOfDay: 'Afternoon',
+            timeBadgeColor: 'bg-amber-100 text-terracotta',
+            title: 'IITA Forest Reserve Walk & Dessert Stop',
+            location: 'IITA Forest Reserve → De Sweet Corner (Jericho GRA)',
+            description: 'Peaceful afternoon walk around IITA Forest Reserve trails and lakes, with a dessert and pastry stop at De Sweet Corner on our way back.'
+          },
+          {
+            id: 'd5-a3',
+            timeOfDay: 'Night',
+            timeBadgeColor: 'bg-stone-800 text-amber-200',
+            title: 'Cozy Final Night In',
+            location: 'Houseproud Serviced Apartments',
+            description: 'Cozy final night in with movies, snacks, and games at the apartment.'
+          }
+        ]
+      },
+      {
+        id: 'day6',
+        shortLabel: 'Day 6 (Sat 26)',
+        dayNumber: 'Day 6',
+        dateTitle: 'Saturday, Dec 26',
+        theme: 'Farewell Lunch & Train Home',
+        badge: 'Departure',
+        activities: [
+          {
+            id: 'd6-a1',
+            timeOfDay: 'Morning – Noon',
+            timeBadgeColor: 'bg-emerald-100 text-forest-900',
+            title: 'Pack Up & Apartment Check-Out',
+            location: 'Houseproud Serviced Apartments, Felele Raab',
+            description: 'Enjoy a slow final morning, pack our bags, tidy up the kitchen, and check out by 12:00 Noon.'
+          },
+          {
+            id: 'd6-a2',
+            timeOfDay: 'Afternoon',
+            timeBadgeColor: 'bg-amber-100 text-terracotta',
+            title: 'Farewell Lunch & Afternoon Train Back to Lagos',
+            location: 'Stone Café / Hybrid Heights (Ring Road) → Omi-Adio Station',
+            description: 'Enjoy a relaxed farewell lunch around Ring Road (Stone Café or Hybrid Heights) before heading to Omi-Adio Station for our afternoon train (~4:20–4:50 PM) back to Agege Station (~6:15–6:45 PM).'
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_PACKING_ITEMS = [
+      { id: 'p1', category: 'Train & Essentials', text: 'Valid ID card (required for train boarding)', checked: false },
+      { id: 'p2', category: 'Train & Essentials', text: 'NRC digital ticket / QR code saved offline', checked: false },
+      { id: 'p3', category: 'Train & Essentials', text: 'Everyday crossbody bag or pouch for outings', checked: false },
+      { id: 'p4', category: 'Outings & Nature', text: 'Comfy sneakers & slides for Agodi Gardens & IITA trails', checked: false },
+      { id: 'p5', category: 'Outings & Nature', text: 'Light breathable outfits for Eleyele boat ride & Iwo visit', checked: false },
+      { id: 'p6', category: 'Outings & Nature', text: 'Sunglasses, caps & sunscreen', checked: false },
+      { id: 'p7', category: 'Date Night', text: 'One dressy outfit for Romantic Thursday Date Night', checked: false },
+      { id: 'p8', category: 'Date Night', text: 'Smart-casual outfit & fragrance for Viva Cinemas night', checked: false },
+      { id: 'p9', category: 'Cozy Apartment Stay', text: 'Cozy loungewear for cooking & movie nights in', checked: false },
+      { id: 'p10', category: 'Cozy Apartment Stay', text: 'Toiletries, phone chargers & portable power bank', checked: false },
+      { id: 'p11', category: 'Cozy Apartment Stay', text: 'Bluetooth speaker / card games for apartment nights', checked: false }
+    ];
+
+    const DEFAULT_GROCERY_ITEMS = [
+      { id: 'g1', text: 'Eggs, sliced bread, butter & pancake mix (for slow breakfasts)', checked: false },
+      { id: 'g2', text: 'Tea bags, coffee, Milo, milk & sugar', checked: false },
+      { id: 'g3', text: 'Chicken / beef / sausages & frozen prawns or fish', checked: false },
+      { id: 'g4', text: 'Basmati rice, spaghetti / penne pasta & Indomie', checked: false },
+      { id: 'g5', text: 'Fresh tomatoes, bell peppers, onions, garlic & seasoning cubes', checked: false },
+      { id: 'g6', text: 'Cooking oil, salt, curry, thyme & dry pepper', checked: false },
+      { id: 'g7', text: 'Bottled water pack, fruit juice, yogurt & sparkling drinks', checked: false },
+      { id: 'g8', text: 'Movie-night snacks (chin-chin, chips, chocolate, fruit)', checked: false }
+    ];
+
+    const WHATSAPP_SUMMARY_TEXT = `*IBADAN DECEMBER GETAWAY (MON, DEC 21 – SAT, DEC 26)* 🚄✨
+
+*Trip Snapshot*
+• *Dates:* Monday, Dec 21 – Saturday, Dec 26 (5 Nights)
+• *Our Base:* Houseproud Serviced Apartments (Felele Raab, Ibadan) — full private apartment with our own kitchen so we can cook together and chill on our own schedule
+• *Check-in / Check-out:* Mon, Dec 21 (arriving ~7:00 PM) | Sat, Dec 26 (12:00 Noon)
+• *Transport:* Lagos (Agege Station) – Ibadan (Omi-Adio Station) Train
+  - _Outbound (Mon, Dec 21):_ Arrive Agege Station by 3:45 PM for the 4:24 PM train (arriving Omi-Adio, Ibadan at 6:12 PM)
+  - _Return (Sat, Dec 26):_ Afternoon train from Omi-Adio (~4:20–4:50 PM, arriving back at Agege Station around 6:15–6:45 PM)
+
+*Day 1 — Monday, Dec 21: Evening Train & Settling In*
+• *Late Afternoon:* Meet at Agege Train Station by 3:45 PM and catch the 4:24 PM train to Omi-Adio Station, Ibadan (arriving at 6:12 PM).
+• *Evening:* Swing by FoodCo / Shoprite at The Palms Mall (Ring Road) on our way to grab groceries, breakfast items, snacks, and drinks, then check straight into our apartment.
+• *Night:* Unpack, put on good music, cook an easy first dinner together, and kick off holiday mode.
+
+*Day 2 — Tuesday, Dec 22: Picnic, Views & Movie Night*
+• *Morning:* Sleep in and make a slow breakfast together at the apartment.
+• *Afternoon:* Head to *Agodi Gardens* for a relaxed lawn picnic and stroll, then take a quick ride up to *Bower’s Tower* for a 360-degree view of the city.
+• *Night:* *Cinema Date* at Viva Cinemas (The Palms Mall, Ring Road) to see _The Secret Lives of Baba Segi’s Wives_, followed by ice cream or arcade games at the mall.
+
+*Day 3 — Wednesday, Dec 23: Iwo Visit & Famous Ibadan Amala*
+• *Morning – Afternoon:* Take a morning trip out to *Iwo* (~1 hour away) to spend quality time with our grandparents.
+• *Late Afternoon / Evening:* On our way back through Bodija, stop at *Amala Skye* (Ibadan’s most famous amala spot) for steaming hot amala, gbegiri, ewedu, and assorted meats—then head back to relax for the night.
+
+*Day 4 — Thursday, Dec 24: Waterside Cruise & Romantic Date Night*
+• *Morning – Afternoon:* Head to *Eleyele Waterside (Royal Entertainment Cruise)* for a pedal boat ride, kayaking, and lakeside breeze.
+• *Night:* *Romantic Date Night*—get dressed up for mocktails, great music, and dinner out (Latitude Café & Lounge or Lime Rooftop).
+
+*Day 5 — Friday, Dec 25: Friday Slow Living & Nature Walk*
+• *Morning:* Zero rush—cook a special Friday brunch together at home and take time for Jumu’ah prayer.
+• *Afternoon:* Peaceful afternoon walk around *IITA Forest Reserve* trails and lakes, with a dessert/pastry stop at *De Sweet Corner* on our way back.
+• *Night:* Cozy final night in with movies, snacks, and games at the apartment.
+
+*Day 6 — Saturday, Dec 26: Farewell Lunch & Train Home*
+• *Morning – Noon:* Pack up and check out by 12:00 Noon.
+• *Afternoon:* Enjoy a relaxed farewell lunch around Ring Road (Stone Café or Hybrid Heights) before heading to Omi-Adio Station for our afternoon train back to Agege.
+
+*Quick Packing Checklist*
+• Valid ID card (required for boarding the train)
+• Comfy sneakers/slides for Agodi Gardens, IITA trails, and the Eleyele boat ride
+• One dressy outfit for our Romantic Thursday Date Night
+• Cozy loungewear for cooking and movie nights in`;
+
+    // =========================================================================
+    // STATE MANAGEMENT (with safe localStorage persistence)
+    // =========================================================================
+    const STORAGE_KEY = 'ibadan_december_getaway_2026_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            completedActivities: parsed.completedActivities || {},
+            favoriteActivities: parsed.favoriteActivities || { 'd2-a3': true, 'd4-a2': true },
+            packingItems: Array.isArray(parsed.packingItems) ? parsed.packingItems : DEFAULT_PACKING_ITEMS,
+            groceryItems: Array.isArray(parsed.groceryItems) ? parsed.groceryItems : DEFAULT_GROCERY_ITEMS,
+            selectedDay: parsed.selectedDay || 'all'
+          };
+        }
+      } catch (e) {
+        console.warn('Storage unavailable, using in-memory state.', e);
+      }
+      return {
+        completedActivities: {},
+        favoriteActivities: { 'd2-a3': true, 'd4-a2': true },
+        packingItems: DEFAULT_PACKING_ITEMS,
+        groceryItems: DEFAULT_GROCERY_ITEMS,
+        selectedDay: 'all'
+      };
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors in sandboxed iframes
+      }
+    }
+
+    // =========================================================================
+    // UTILITY FUNCTIONS (Toast & Clipboard)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text) {
+      // Reliable fallback using execCommand('copy') for iframe compatibility
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.top = '-9999px';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textArea);
+
+      if (success) {
+        showToast('Itinerary copied! Ready to paste on WhatsApp');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Itinerary copied! Ready to paste on WhatsApp'))
+          .catch(() => showToast('Could not copy automatically — please select and copy.'));
+      } else {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    // =========================================================================
+    // LIVE COUNTDOWN TO DEC 21, 2026 (3:45 PM WAT / UTC+1)
+    // =========================================================================
+    function updateCountdown() {
+      const target = new Date('2026-12-21T15:45:00+01:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+      const el = document.getElementById('countdown-text');
+
+      if (diff <= 0) {
+        const end = new Date('2026-12-26T18:45:00+01:00').getTime();
+        el.textContent = now <= end ? 'Getaway in progress!' : 'Memories made in Ibadan!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+      if (days > 0) {
+        el.textContent = `${days}d ${hours}h ${mins}m until departure`;
+      } else {
+        el.textContent = `${hours}h ${mins}m until Agege meetup!`;
+      }
+    }
+
+    // =========================================================================
+    // RENDER: ITINERARY TAB
+    // =========================================================================
+    function renderDayFilterPills() {
+      const bar = document.getElementById('day-filter-bar');
+      // Keep the "All Days" button and rebuild day buttons
+      const allBtn = bar.querySelector('[data-day="all"]');
+      bar.innerHTML = '';
+      bar.appendChild(allBtn);
+
+      if (appState.selectedDay === 'all') {
+        allBtn.className = 'day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-terracotta text-white shadow-sm';
+      } else {
+        allBtn.className = 'day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-white text-stone-600 border border-stone-200 hover:bg-stone-100';
+      }
+
+      ITINERARY_DAYS.forEach((day) => {
+        const isSelected = appState.selectedDay === day.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.day = day.id;
+        btn.textContent = day.shortLabel;
+        btn.className = isSelected
+          ? 'day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-terracotta text-white shadow-sm'
+          : 'day-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-white text-stone-600 border border-stone-200 hover:bg-stone-100';
+        bar.appendChild(btn);
+      });
+    }
+
+    function updateItineraryProgress() {
+      const total = ITINERARY_DAYS.reduce((acc, d) => acc + d.activities.length, 0);
+      const done = ITINERARY_DAYS.reduce(
+        (acc, d) => acc + d.activities.filter((a) => !!appState.completedActivities[a.id]).length,
+        0
+      );
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('itinerary-progress-label').textContent = `${pct}% Complete (${done}/${total})`;
+      document.getElementById('itinerary-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${done} / ${total}`;
+    }
+
+    function renderItinerary() {
+      renderDayFilterPills();
+      updateItineraryProgress();
+
+      const container = document.getElementById('itinerary-days-container');
+      container.innerHTML = '';
+
+      const filteredDays = appState.selectedDay === 'all'
+        ? ITINERARY_DAYS
+        : ITINERARY_DAYS.filter((d) => d.id === appState.selectedDay);
+
+      filteredDays.forEach((day) => {
+        const dayDoneCount = day.activities.filter((a) => !!appState.completedActivities[a.id]).length;
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden';
+
+        // Day Header
+        const headerHtml = `
+          <div class="bg-sand/70 px-4 sm:px-5 py-3.5 border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-terracotta">${day.dayNumber}</span>
+                <span class="text-stone-300">•</span>
+                <span class="text-xs font-semibold text-stone-600">${day.dateTitle}</span>
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 mt-0.5">${day.theme}</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700">
+                ${day.badge}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${dayDoneCount === day.activities.length ? 'bg-emerald-600 text-white' : 'bg-stone-200/70 text-stone-600'}">
+                ${dayDoneCount}/${day.activities.length}
+              </span>
+            </div>
+          </div>
+        `;
+
+        // Activities List
+        const activitiesHtml = day.activities.map((act) => {
+          const isDone = !!appState.completedActivities[act.id];
+          const isFav = !!appState.favoriteActivities[act.id];
+
+          return `
+            <div class="p-4 sm:px-5 transition-colors ${isDone ? 'bg-emerald-50/40' : 'hover:bg-cream/60'}">
+              <div class="flex items-start gap-3.5">
+                <!-- Custom Checkbox Button -->
+                <button type="button" data-toggle-activity="${act.id}" aria-label="Mark ${act.title} as completed"
+                        class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all cursor-pointer ${isDone ? 'bg-forest-800 border-forest-800 text-white' : 'border-stone-300 bg-white hover:border-forest-800'}">
+                  ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>' : ''}
+                </button>
+
+                <!-- Activity Content -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md ${act.timeBadgeColor}">
+                      ${act.timeOfDay}
+                    </span>
+
+                    <!-- Favorite Heart Toggle -->
+                    <button type="button" data-fav-activity="${act.id}" aria-label="Favorite ${act.title}"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${isFav ? 'text-rose-600 bg-rose-50' : 'text-stone-400 hover:text-rose-500 hover:bg-stone-100'}">
+                      <svg class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                      <span class="hidden sm:inline">${isFav ? 'Must-Do' : 'Love'}</span>
+                    </button>
+                  </div>
+
+                  <h4 class="font-bold text-sm sm:text-base text-stone-900 ${isDone ? 'line-through text-stone-400' : ''}">
+                    ${act.title}
+                  </h4>
+
+                  <p class="text-xs font-medium text-forest-800 mt-0.5 flex items-center gap-1">
+                    <span>📍</span>
+                    <span>${act.location}</span>
+                  </p>
+
+                  <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed ${isDone ? 'text-stone-400' : ''}">
+                    ${act.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('<div class="border-t border-stone-100"></div>');
+
+        card.innerHTML = headerHtml + `<div>${activitiesHtml}</div>`;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // RENDER: PACKING CHECKLIST TAB
+    // =========================================================================
+    function renderPacking() {
+      const total = appState.packingItems.length;
+      const packed = appState.packingItems.filter((i) => i.checked).length;
+      const pct = total > 0 ? Math.round((packed / total) * 100) : 0;
+
+      document.getElementById('packing-progress-label').textContent = `${packed} / ${total} Packed (${pct}%)`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      const categories = ['Train & Essentials', 'Outings & Nature', 'Date Night', 'Cozy Apartment Stay'];
+      const container = document.getElementById('packing-categories-container');
+      container.innerHTML = '';
+
+      categories.forEach((cat) => {
+        const items = appState.packingItems.filter((i) => i.category === cat);
+        const catBox = document.createElement('div');
+        catBox.className = 'bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm flex flex-col';
+
+        const catDone = items.filter((i) => i.checked).length;
+        catBox.innerHTML = `
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-100">
+            <h3 class="font-serif font-bold text-base text-stone-900">${cat}</h3>
+            <span class="text-xs font-semibold text-stone-500 bg-sand px-2.5 py-0.5 rounded-full">${catDone}/${items.length}</span>
+          </div>
+          <ul class="space-y-2.5 flex-1">
+            ${items.map((item) => `
+              <li class="flex items-center justify-between gap-2 group">
+                <label class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+                  <input type="checkbox" data-toggle-packing="${item.id}" ${item.checked ? 'checked' : ''}
+                         class="mt-0.5 w-4 h-4 rounded accent-forest-800 cursor-pointer shrink-0" />
+                  <span class="text-sm leading-snug ${item.checked ? 'line-through text-stone-400' : 'text-stone-700'}">
+                    ${escapeHtml(item.text)}
+                  </span>
+                </label>
+                <button type="button" data-delete-packing="${item.id}" aria-label="Remove item"
+                        class="text-stone-300 hover:text-rose-500 p-1 rounded-lg transition-colors cursor-pointer text-xs">
+                  ✕
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+        container.appendChild(catBox);
+      });
+    }
+
+    // =========================================================================
+    // RENDER: GROCERIES TAB
+    // =========================================================================
+    function renderGroceries() {
+      const total = appState.groceryItems.length;
+      const done = appState.groceryItems.filter((g) => g.checked).length;
+      document.getElementById('grocery-count-badge').textContent = `${done} / ${total} in cart`;
+
+      const listEl = document.getElementById('grocery-list-container');
+      listEl.innerHTML = appState.groceryItems.map((item) => `
+        <li class="py-2.5 flex items-center justify-between gap-2">
+          <label class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+            <input type="checkbox" data-toggle-grocery="${item.id}" ${item.checked ? 'checked' : ''}
+                   class="mt-0.5 w-4 h-4 rounded accent-terracotta cursor-pointer shrink-0" />
+            <span class="text-sm ${item.checked ? 'line-through text-stone-400' : 'text-stone-700'}">
+              ${escapeHtml(item.text)}
+            </span>
+          </label>
+          <button type="button" data-delete-grocery="${item.id}" aria-label="Remove grocery item"
+                  class="text-stone-300 hover:text-rose-500 p-1 rounded-lg transition-colors cursor-pointer text-xs">
+            ✕
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Start live countdown
+      updateCountdown();
+      setInterval(updateCountdown, 30000);
+
+      // 2. Initial render of all sections
+      renderItinerary();
+      renderPacking();
+      renderGroceries();
+
+      // 3. WhatsApp Copy Button
+      document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
+        copyTextToClipboard(WHATSAPP_SUMMARY_TEXT);
+      });
+
+      // 4. Top Navigation Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.dataset.tab === targetTab;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap bg-forest-900 text-white shadow-sm'
+              : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-stone-600 hover:bg-stone-200/70';
+          });
+
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
+          });
+        });
+      });
+
+      // 5. Day Filter Bar Click Delegation
+      document.getElementById('day-filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.day-filter-btn');
+        if (!btn) return;
+        appState.selectedDay = btn.dataset.day;
+        saveState();
+        renderItinerary();
+      });
+
+      // 6. Itinerary Activity Check & Favorite Delegation
+      document.getElementById('itinerary-days-container').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-activity]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleActivity;
+          appState.completedActivities[id] = !appState.completedActivities[id];
+          saveState();
+          renderItinerary();
+          return;
+        }
+
+        const favBtn = e.target.closest('[data-fav-activity]');
+        if (favBtn) {
+          const id = favBtn.dataset.favActivity;
+          appState.favoriteActivities[id] = !appState.favoriteActivities[id];
+          saveState();
+          renderItinerary();
+        }
+      });
+
+      // 7. Packing Checklist Interactions
+      document.getElementById('packing-categories-container').addEventListener('change', (e) => {
+        const checkbox = e.target.closest('[data-toggle-packing]');
+        if (!checkbox) return;
+        const id = checkbox.dataset.togglePacking;
+        const item = appState.packingItems.find((i) => i.id === id);
+        if (item) {
+          item.checked = checkbox.checked;
+          saveState();
+          renderPacking();
+        }
+      });
+
+      document.getElementById('packing-categories-container').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-packing]');
+        if (!delBtn) return;
+        const id = delBtn.dataset.deletePacking;
+        appState.packingItems = appState.packingItems.filter((i) => i.id !== id);
+        saveState();
+        renderPacking();
+      });
+
+      document.getElementById('add-packing-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-packing-input');
+        const category = document.getElementById('new-packing-category').value;
+        const text = input.value.trim();
+        if (!text) return;
+
+        appState.packingItems.push({
+          id: 'p-' + Date.now(),
+          category,
+          text,
+          checked: false
+        });
+        input.value = '';
+        saveState();
+        renderPacking();
+        showToast('Added to packing checklist');
+      });
+
+      // 8. Grocery Checklist Interactions
+      document.getElementById('grocery-list-container').addEventListener('change', (e) => {
+        const checkbox = e.target.closest('[data-toggle-grocery]');
+        if (!checkbox) return;
+        const id = checkbox.dataset.toggleGrocery;
+        const item = appState.groceryItems.find((g) => g.id === id);
+        if (item) {
+          item.checked = checkbox.checked;
+          saveState();
+          renderGroceries();
+        }
+      });
+
+      document.getElementById('grocery-list-container').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-grocery]');
+        if (!delBtn) return;
+        const id = delBtn.dataset.deleteGrocery;
+        appState.groceryItems = appState.groceryItems.filter((g) => g.id !== id);
+        saveState();
+        renderGroceries();
+      });
+
+      document.getElementById('add-grocery-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-grocery-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appState.groceryItems.push({
+          id: 'g-' + Date.now(),
+          text,
+          checked: false
+        });
+        input.value = '';
+        saveState();
+        renderGroceries();
+        showToast('Added to grocery cart');
+      });
+    });
+  </script>
+</body>
+</html>
